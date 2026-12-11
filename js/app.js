@@ -176,9 +176,3 @@ function describeGrade(grade, settings, format) {
 }
 
 new MarksApp().start();
-
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {
-    /* offline support is a bonus, never a blocker */
-  });
-}

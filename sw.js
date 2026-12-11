@@ -1,16 +1,21 @@
 /**
- * Service worker — offline support.
- * Strategy: stale-while-revalidate (instant start from cache, refreshed in the
- * background, so a new deploy shows up on the next launch).
- * Bump VERSION whenever the ASSETS list changes.
+ * Service worker — offline support with atomic versions.
+ *
+ * - install: precaches every asset straight from the network (`cache: 'reload'`
+ *   bypasses the HTTP cache, so a version is never mixed with stale files).
+ * - fetch: cache-first from the current version only; nothing is updated
+ *   file by file at runtime. A new deploy = a new VERSION = a new sw.js.
+ *
+ * Bump VERSION on every deploy. tests/sw.test.mjs checks ASSETS is complete.
  */
-const VERSION = 'marks-v5';
+const VERSION = 'marks-v6';
 
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './css/styles.css',
+  './js/sw-register.js',
   './js/app.js',
   './js/core/grading.js',
   './js/core/moods.js',
@@ -31,8 +36,12 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(ASSETS)));
-  self.skipWaiting();
+  event.waitUntil(
+    caches
+      .open(VERSION)
+      .then((cache) => cache.addAll(ASSETS.map((url) => new Request(url, { cache: 'reload' }))))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener('activate', (event) => {
@@ -51,14 +60,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.open(VERSION).then(async (cache) => {
       const cached = await cache.match(request, { ignoreSearch: true });
-      const network = fetch(request)
-        .then((response) => {
-          if (response.ok) cache.put(request, response.clone());
-          return response;
-        })
-        .catch(() => cached);
-      event.waitUntil(network.then(() => undefined));
-      return cached ?? network;
+      return cached ?? fetch(request);
     }),
   );
 });
