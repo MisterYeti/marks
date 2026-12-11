@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Marks.</title>
+    <meta name="description" content="Convert any mark to /20 — with very opinionated dogs." />
+    <meta name="theme-color" content="#f1e6d1" />
+
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Marks" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <svg class="paws" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <g id="paw">
+            <ellipse cx="0" cy="8" rx="9" ry="8" />
+            <ellipse cx="-10" cy="-6" rx="3.8" ry="5" />
+            <ellipse cx="-3.5" cy="-11.5" rx="3.8" ry="5" />
+            <ellipse cx="4" cy="-11.5" rx="3.8" ry="5" />
+            <ellipse cx="10.5" cy="-5.5" rx="3.8" ry="5" />
+          </g>
+          <pattern id="paws" width="120" height="120" patternUnits="userSpaceOnUse">
+            <use href="#paw" transform="translate(30 32) rotate(-22)" />
+            <use href="#paw" transform="translate(90 90) rotate(18)" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#paws)" />
+      </svg>
+    </div>
+
+    <div class="shell">
+      <header class="topbar">
+        <h1 class="brand">
+          Marks<span class="brand-dot">.</span>
+          <span class="brand-flag sticker" id="brandFlag"></span>
+        </h1>
+        <button class="icon-btn" id="openSettings" type="button" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4L10.6 6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4L19.4 13ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"
+              transform="translate(-1 0)"
+            />
+          </svg>
+        </button>
+      </header>
+
+      <main>
+        <section class="hero" aria-live="polite">
+          <div class="hero-text">
+            <p class="result">
+              <span id="result" class="result-value">–</span>
+              <button id="resultTarget" class="result-target" type="button" aria-label="Change the scale">/20</button>
+            </p>
+            <p class="mood-title">
+              <span id="smiley" class="smiley"></span>
+              <span id="moodTitle">Ready when you are!</span>
+            </p>
+            <p class="bubble" id="moodQuip"></p>
+          </div>
+          <div class="dog" id="dog">
+            <div class="dog-pop sticker" id="dogPop"></div>
+          </div>
+        </section>
+
+        <p class="meta" id="meta"></p>
+
+        <form class="card inputs" id="markForm" autocomplete="off" novalidate>
+          <label class="field">
+            <span class="field-label">Score</span>
+            <input id="score" type="text" inputmode="decimal" enterkeyhint="done" placeholder="14,5" maxlength="7" />
+          </label>
+          <span class="field-over" aria-hidden="true">/</span>
+          <label class="field">
+            <span class="field-label">Out of</span>
+            <input id="outOf" type="text" inputmode="decimal" enterkeyhint="done" placeholder="27" maxlength="7" />
+          </label>
+          <button type="submit" class="btn-primary" id="saveBtn" disabled>
+            Next copy
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M5 12.5 10 17 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </form>
+
+        <section class="card history" aria-labelledby="historyTitle">
+          <header class="history-head">
+            <div>
+              <h2 id="historyTitle">The pile</h2>
+              <p class="history-stats" id="historyStats"></p>
+            </div>
+            <button type="button" class="btn-ghost" id="clearHistory" hidden>Clear</button>
+          </header>
+          <p class="history-empty" id="historyEmpty">
+            No copies yet. Hit <strong>Next copy</strong> to keep a tally — and an average — of the pile.
+          </p>
+          <ol class="history-list" id="historyList"></ol>
+        </section>
+
+        <p class="footer">Made with ♥, dogs &amp; far too much tea.</p>
+      </main>
+    </div>
+
+    <dialog class="sheet" id="settings" aria-labelledby="settingsTitle">
+      <form method="dialog" class="sheet-body">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <header class="sheet-head">
+          <h2 id="settingsTitle">Settings</h2>
+          <button class="icon-btn" value="close" aria-label="Close">✕</button>
+        </header>
+
+        <label class="setting">
+          <span>Rounding <small>How the /20 mark is rounded</small></span>
+          <span class="select"><select id="setRounding"></select></span>
+        </label>
+        <label class="setting" id="stepRow">
+          <span>Round to <small>The nearest multiple of…</small></span>
+          <span class="select"><select id="setStep"></select></span>
+        </label>
+        <label class="setting">
+          <span>Convert to <small>Usually /20</small></span>
+          <span class="suffix-input">/<input id="setTarget" type="text" inputmode="decimal" maxlength="5" /></span>
+        </label>
+        <label class="setting">
+          <span>Decimal mark</span>
+          <span class="select">
+            <select id="setSeparator">
+              <option value=",">12,5</option>
+              <option value=".">12.5</option>
+            </select>
+          </span>
+        </label>
+        <label class="setting switch">
+          <span>Party tricks <small>Animations &amp; confetti</small></span>
+          <input type="checkbox" id="setFun" />
+        </label>
+
+        <button type="button" class="btn-ghost wide" id="resetSettings">Reset to defaults</button>
+      </form>
+    </dialog>
+
+    <div class="install-hint" id="installHint" role="status" hidden>
+      <span id="installText"></span>
+      <button type="button" class="btn-small" id="installAction" hidden>Install</button>
+      <button type="button" class="install-close" id="installClose" aria-label="Dismiss">✕</button>
+    </div>
+
+    <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+  </body>
+</html>

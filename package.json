@@ -1,0 +1,11 @@
+{
+  "name": "marks",
+  "private": true,
+  "type": "module",
+  "description": "PWA to convert marks to /20 — no build step, no dependencies.",
+  "scripts": {
+    "test": "node --test tests/",
+    "icons": "node scripts/build-icons.mjs",
+    "serve": "python3 -m http.server 8080"
+  }
+}
