@@ -534,9 +534,27 @@ button {
   text-align: center;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-soft);
-  opacity: 0.8;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer .heart {
+  color: var(--red);
+  font-style: normal;
+}
+
+.signature {
+  display: inline-block;
+  margin-top: 2px !important;
+  font-family: "Snell Roundhand", "Bradley Hand", "Segoe Script", cursive;
+  font-size: 26px;
+  font-style: normal;
+  color: var(--ink);
+  transform: rotate(-4deg);
 }
 
 /* ---------------------------------------------------------------- Settings sheet */
