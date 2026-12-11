@@ -4,7 +4,7 @@
  * background, so a new deploy shows up on the next launch).
  * Bump VERSION whenever the ASSETS list changes.
  */
-const VERSION = 'marks-v3';
+const VERSION = 'marks-v4';
 
 const ASSETS = [
   './',
