@@ -125,6 +125,17 @@ button {
   letter-spacing: -0.5px;
 }
 
+.brand-owner {
+  display: inline-block;
+  margin-right: 8px;
+  font-family: "Snell Roundhand", "Bradley Hand", "Segoe Script", cursive;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--red);
+  transform: rotate(-8deg) translateY(-4px);
+}
+
 .brand-dot {
   color: var(--red);
 }
