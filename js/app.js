@@ -7,7 +7,7 @@
  */
 import { Store } from './core/store.js';
 import { ROUNDING_MODES, computeGrade, formatMark } from './core/grading.js';
-import { appearanceFor, moodFor, pickQuip } from './core/moods.js';
+import { appearanceFor, moodFor, pickOne } from './core/moods.js';
 import {
   DEFAULT_SETTINGS,
   MAX_HISTORY,
@@ -40,7 +40,9 @@ class MarksApp {
 
   #grade = null;
   #moodId = null;
-  #quip = '';
+  /** Result the current phrase was drawn for; a new result draws a new phrase. */
+  #phraseKey = null;
+  #phrase = { title: '', quip: '' };
 
   constructor() {
     this.#inputs = new InputsView(document, {
@@ -97,9 +99,9 @@ class MarksApp {
     if (mood.id !== this.#moodId) {
       const isFirstRender = this.#moodId === null;
       this.#moodId = mood.id;
-      this.#quip = pickQuip(mood, this.#quip);
       if (!isFirstRender && mood.celebrate) this.#celebrate();
     }
+    this.#drawPhrase(mood, grade);
     this.#grade = grade;
 
     this.#theme.apply(appearance);
@@ -108,12 +110,24 @@ class MarksApp {
       format,
       targetText: format(settings.target),
       mood,
-      quip: this.#quip,
+      title: this.#phrase.title,
+      quip: this.#phrase.quip,
       appearance,
       meta: describeGrade(grade, settings, format),
       animate: settings.funMode,
     });
     this.#inputs.setCanSave(grade !== null);
+  }
+
+  /** New random title + quip whenever the displayed result (or the mood) changes. */
+  #drawPhrase(mood, grade) {
+    const key = `${mood.id}:${grade?.value ?? ''}`;
+    if (key === this.#phraseKey) return;
+    this.#phraseKey = key;
+    this.#phrase = {
+      title: pickOne(mood.titles, this.#phrase.title),
+      quip: pickOne(mood.quips, this.#phrase.quip),
+    };
   }
 
   #renderHistory() {

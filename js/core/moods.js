@@ -2,13 +2,14 @@
  * Mood table — data-driven mapping from a grade ratio (0..1) to how the app
  * looks and talks. Add / tweak a tier here, nothing else needs to change.
  *
+ * titles / quips: one of each is drawn at random for every new result
  * dog: config consumed by ui/stickers.js → dogSvg()
  * anim: CSS animation applied to the dog sticker (see .dog[data-anim])
  */
 
 export const IDLE_MOOD = Object.freeze({
   id: 'idle',
-  title: 'Ready when you are!',
+  titles: ['Ready when you are!', 'Fancy a spot of marking?', "Right then, let's go!"],
   quips: ['Pop a score in, love.', "Kettle's on. Let's mark!", 'Another pile? Chin up!'],
   anim: 'tilt',
   celebrate: false,
@@ -21,7 +22,7 @@ export const MOODS = Object.freeze(
     {
       id: 'legend',
       min: 0.9,
-      title: 'Absolutely smashing!',
+      titles: ['Absolutely smashing!', 'Top marks!', 'Outstanding!'],
       quips: ['Top of the class!', 'Fit for the King!', 'Gold star, darling!', 'Simply brilliant.'],
       anim: 'bounce',
       celebrate: true,
@@ -30,7 +31,7 @@ export const MOODS = Object.freeze(
     {
       id: 'brilliant',
       min: 0.8,
-      title: 'Brilliant!',
+      titles: ['Brilliant!', 'Splendid!', 'Marvellous!'],
       quips: ['Jolly good show!', 'Cracking work!', 'Proper chuffed!'],
       anim: 'bounce',
       celebrate: false,
@@ -39,7 +40,7 @@ export const MOODS = Object.freeze(
     {
       id: 'good',
       min: 0.7,
-      title: 'Lovely jubbly!',
+      titles: ['Lovely jubbly!', 'Jolly good!', 'Ace!'],
       quips: ['Well done, mate!', 'Spot on, love.', "That's the ticket!"],
       anim: 'wiggle',
       celebrate: false,
@@ -48,7 +49,7 @@ export const MOODS = Object.freeze(
     {
       id: 'fine',
       min: 0.6,
-      title: 'Good job!',
+      titles: ['Good job!', 'Nicely done!', 'Not bad at all!'],
       quips: ['Not too shabby!', 'Keep calm and carry on.', 'Rather nice, indeed.'],
       anim: 'wiggle',
       celebrate: false,
@@ -57,7 +58,7 @@ export const MOODS = Object.freeze(
     {
       id: 'ok',
       min: 0.5,
-      title: 'Fair enough.',
+      titles: ['Fair enough.', "It's a pass!", 'Just about there.'],
       quips: ['Time for a cuppa?', "It'll do, innit.", 'Middle of the road, mate.'],
       anim: 'sway',
       celebrate: false,
@@ -66,7 +67,7 @@ export const MOODS = Object.freeze(
     {
       id: 'meh',
       min: 0.4,
-      title: 'Could do better…',
+      titles: ['Could do better…', 'Almost there…', 'Hmm, not quite.'],
       quips: ['Mind the gap!', 'A bit wobbly, that.', 'Needs a spot of revision.'],
       anim: 'sway',
       celebrate: false,
@@ -75,7 +76,7 @@ export const MOODS = Object.freeze(
     {
       id: 'bad',
       min: 0.25,
-      title: 'Oh dear…',
+      titles: ['Oh dear…', 'Dear me…', 'Oops…'],
       quips: ['Keep calm and revise.', 'Bit of a pickle, this.', 'Not my cup of tea.'],
       anim: 'droop',
       celebrate: false,
@@ -84,13 +85,15 @@ export const MOODS = Object.freeze(
     {
       id: 'awful',
       min: 0,
-      title: 'Blimey!',
+      titles: ['Blimey!', 'Crikey!', 'Oh no, love…'],
       quips: ["What a dog's dinner!", 'Raining cats and dogs…', 'Back to the drawing board.'],
       anim: 'shiver',
       celebrate: false,
       dog: { eyes: 'squeeze', mouth: 'wobbly', brows: 'sad', ears: -18, tears: 2, accessory: 'cloud' },
     },
-  ].map((mood) => Object.freeze({ ...mood, dog: Object.freeze(mood.dog) })),
+  ].map((mood) =>
+    Object.freeze({ ...mood, titles: Object.freeze(mood.titles), quips: Object.freeze(mood.quips), dog: Object.freeze(mood.dog) }),
+  ),
 );
 
 const clamp01 = (n) => Math.min(1, Math.max(0, n));
@@ -111,8 +114,8 @@ export function appearanceFor(ratio) {
   return Object.freeze({ hue: Math.round(130 * r ** 1.3), sat: 72, smile: r * 2 - 1 });
 }
 
-/** Random quip from the mood, avoiding an immediate repeat. */
-export function pickQuip(mood, previous = '', random = Math.random) {
-  const pool = mood.quips.length > 1 ? mood.quips.filter((q) => q !== previous) : mood.quips;
+/** Random item of `list`, avoiding an immediate repeat of `previous`. */
+export function pickOne(list, previous = '', random = Math.random) {
+  const pool = list.length > 1 ? list.filter((item) => item !== previous) : list;
   return pool[Math.floor(random() * pool.length)] ?? '';
 }

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { computeGrade, formatMark, parseMark, roundToStep } from '../js/core/grading.js';
-import { appearanceFor, IDLE_MOOD, moodFor, pickQuip, MOODS } from '../js/core/moods.js';
+import { appearanceFor, IDLE_MOOD, moodFor, pickOne, MOODS } from '../js/core/moods.js';
 import { normalizeSettings, DEFAULT_SETTINGS } from '../js/core/settings.js';
 import { Store } from '../js/core/store.js';
 
@@ -83,9 +83,17 @@ test('appearance is continuous red → green', () => {
   assert.ok(appearanceFor(0.5).hue < appearanceFor(0.7).hue);
 });
 
-test('pickQuip avoids immediate repeats', () => {
-  const mood = MOODS[0];
-  for (let i = 0; i < 20; i++) assert.notEqual(pickQuip(mood, mood.quips[0]), mood.quips[0]);
+test('pickOne avoids immediate repeats', () => {
+  const { quips } = MOODS[0];
+  for (let i = 0; i < 20; i++) assert.notEqual(pickOne(quips, quips[0]), quips[0]);
+  assert.equal(pickOne(['only'], 'only'), 'only');
+});
+
+test('every mood has several titles and quips', () => {
+  for (const mood of [IDLE_MOOD, ...MOODS]) {
+    assert.ok(mood.titles.length >= 2, `${mood.id} titles`);
+    assert.ok(mood.quips.length >= 2, `${mood.id} quips`);
+  }
 });
 
 test('normalizeSettings repairs corrupted storage', () => {

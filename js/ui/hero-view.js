@@ -39,16 +39,16 @@ export class HeroView {
 
   /**
    * @param {{ value: number, format: (n: number) => string, targetText: string,
-   *           mood: object, quip: string, appearance: object, meta: string, animate: boolean }} vm
+   *           mood: object, title: string, quip: string, appearance: object, meta: string, animate: boolean }} vm
    */
   render(vm) {
     this.#target.textContent = `/${vm.targetText}`;
-    this.#title.textContent = vm.mood.title;
+    this.#title.textContent = vm.title;
     this.#quip.textContent = vm.quip;
     this.#meta.textContent = vm.meta;
     this.#smiley.innerHTML = smileySvg(vm.appearance);
     this.#renderValue(vm.value, vm.format, vm.animate);
-    this.#renderDog(vm.mood, vm.animate);
+    this.#renderDog(vm.mood, vm.title, vm.animate);
   }
 
   #renderValue(value, format, animate) {
@@ -82,13 +82,16 @@ export class HeroView {
     });
   }
 
-  #renderDog(mood, animate) {
+  #renderDog(mood, title, animate) {
     const key = `${mood.id}:${animate}`;
-    if (key === this.#dogKey) return;
+    if (key === this.#dogKey) {
+      this.#dogPop.firstElementChild?.setAttribute('aria-label', `Dog sticker: ${title}`);
+      return;
+    }
     this.#dogKey = key;
 
     this.#dog.dataset.anim = animate ? mood.anim : '';
-    this.#dogPop.innerHTML = dogSvg(mood.dog, { label: `Dog sticker: ${mood.title}` });
+    this.#dogPop.innerHTML = dogSvg(mood.dog, { label: `Dog sticker: ${title}` });
     if (animate) replayAnimation(this.#dogPop, 'is-popping');
   }
 }
