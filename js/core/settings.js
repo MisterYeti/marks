@@ -1,6 +1,10 @@
 import { ROUNDING_MODES, STEP_OPTIONS } from './grading.js';
 
+/** Must match the keys of DOG_SKINS in ui/stickers.js (checked by the tests). */
+export const DOG_SKIN_OPTIONS = Object.freeze(['vera', 'classic']);
+
 export const DEFAULT_SETTINGS = Object.freeze({
+  dogSkin: 'vera',
   roundingMode: 'nearest',
   step: 0.5,
   target: 20,
@@ -15,6 +19,7 @@ export function normalizeSettings(raw) {
   const step = Number(raw.step);
   const target = Number(raw.target);
   return {
+    dogSkin: DOG_SKIN_OPTIONS.includes(raw.dogSkin) ? raw.dogSkin : DEFAULT_SETTINGS.dogSkin,
     roundingMode: Object.hasOwn(ROUNDING_MODES, raw.roundingMode)
       ? raw.roundingMode
       : DEFAULT_SETTINGS.roundingMode,

@@ -36,7 +36,7 @@ export function setupInstallHint(doc = document) {
   doc.getElementById('installClose').addEventListener('click', dismiss);
 
   if (isIOS()) {
-    text.textContent = 'Fancy an app? Tap Share ↑ then “Add to Home Screen”.';
+    text.textContent = 'Fancy an app? Tap ••• › Share › “Add to Home Screen”.';
     hint.hidden = false;
     return;
   }

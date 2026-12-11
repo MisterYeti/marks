@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { computeGrade, formatMark, parseMark, roundToStep } from '../js/core/grading.js';
 import { appearanceFor, IDLE_MOOD, moodFor, pickOne, MOODS } from '../js/core/moods.js';
-import { normalizeSettings, DEFAULT_SETTINGS } from '../js/core/settings.js';
+import { normalizeSettings, DEFAULT_SETTINGS, DOG_SKIN_OPTIONS } from '../js/core/settings.js';
+import { DOG_SKINS, dogMarkup } from '../js/ui/stickers.js';
 import { Store } from '../js/core/store.js';
 
 const grade = (score, outOf, rounding = { mode: 'nearest', step: 0.5 }, target = 20) =>
@@ -101,6 +102,20 @@ test('normalizeSettings repairs corrupted storage', () => {
   const repaired = normalizeSettings({ roundingMode: 'toString', step: 0.3, target: -5, separator: '!', funMode: 'yes' });
   assert.deepEqual(repaired, { ...DEFAULT_SETTINGS });
   assert.equal(normalizeSettings({ step: '0.25' }).step, 0.25);
+});
+
+test('dog skin options match the sticker skins', () => {
+  assert.deepEqual([...DOG_SKIN_OPTIONS].sort(), Object.keys(DOG_SKINS).sort());
+  assert.equal(normalizeSettings({ dogSkin: 'poodle' }).dogSkin, DEFAULT_SETTINGS.dogSkin);
+});
+
+test('every skin renders every mood', () => {
+  for (const skin of DOG_SKIN_OPTIONS) {
+    for (const mood of [IDLE_MOOD, ...MOODS]) {
+      const svg = dogMarkup(mood.dog, skin);
+      assert.ok(svg.includes('class="ear"') && !svg.includes('undefined'), `${skin}/${mood.id}`);
+    }
+  }
 });
 
 test('Store persists, merges and notifies', () => {

@@ -10,6 +10,7 @@ import { dogMarkup } from '../js/ui/stickers.js';
 
 const ICONS_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'icons');
 const ICON_DOG = { eyes: 'happy', mouth: 'grin', ears: 40, blush: true, accessory: 'bowler' };
+const ICON_SKIN = 'vera';
 const SIZE = 512;
 
 /** @param {number} padding fraction of the canvas kept empty around the dog */
@@ -34,7 +35,7 @@ function iconSvg(padding) {
     </filter>
   </defs>
   <rect width="${SIZE}" height="${SIZE}" fill="url(#bg)"/>
-  <g transform="translate(${offset} ${offset + SIZE * 0.02}) scale(${scale})" filter="url(#sticker)">${dogMarkup(ICON_DOG)}</g>
+  <g transform="translate(${offset} ${offset + SIZE * 0.02}) scale(${scale})" filter="url(#sticker)">${dogMarkup(ICON_DOG, ICON_SKIN)}</g>
 </svg>`;
 }
 

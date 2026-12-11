@@ -8,7 +8,7 @@
  *
  * Bump VERSION on every deploy. tests/sw.test.mjs checks ASSETS is complete.
  */
-const VERSION = 'marks-v6';
+const VERSION = 'marks-v7';
 
 const ASSETS = [
   './',

@@ -1,8 +1,11 @@
 import { ROUNDING_MODES, STEP_OPTIONS, formatMark, parseMark } from '../core/grading.js';
+import { DOG_SKIN_OPTIONS } from '../core/settings.js';
+import { DOG_SKINS } from './stickers.js';
 
 /** Passive view for the settings bottom sheet (<dialog>). */
 export class SettingsView {
   #dialog;
+  #dog;
   #rounding;
   #step;
   #stepRow;
@@ -14,6 +17,7 @@ export class SettingsView {
   /** @param {{ onChange: (patch: object) => void, onReset: () => void }} handlers */
   constructor(doc, { onChange, onReset }) {
     this.#dialog = doc.getElementById('settings');
+    this.#dog = doc.getElementById('setDog');
     this.#rounding = doc.getElementById('setRounding');
     this.#step = doc.getElementById('setStep');
     this.#stepRow = doc.getElementById('stepRow');
@@ -21,6 +25,7 @@ export class SettingsView {
     this.#separator = doc.getElementById('setSeparator');
     this.#fun = doc.getElementById('setFun');
 
+    this.#dog.replaceChildren(...DOG_SKIN_OPTIONS.map((id) => new Option(DOG_SKINS[id].label, id)));
     this.#rounding.replaceChildren(
       ...Object.entries(ROUNDING_MODES).map(([value, mode]) => new Option(mode.label, value)),
     );
@@ -33,6 +38,7 @@ export class SettingsView {
       if (event.target === this.#dialog) this.#dialog.close();
     });
 
+    this.#dog.addEventListener('change', () => onChange({ dogSkin: this.#dog.value }));
     this.#rounding.addEventListener('change', () => onChange({ roundingMode: this.#rounding.value }));
     this.#step.addEventListener('change', () => onChange({ step: Number(this.#step.value) }));
     this.#separator.addEventListener('change', () => onChange({ separator: this.#separator.value }));
@@ -52,6 +58,7 @@ export class SettingsView {
     this.#current = settings;
     const format = (n) => formatMark(n, { separator: settings.separator });
 
+    this.#dog.value = settings.dogSkin;
     this.#rounding.value = settings.roundingMode;
     this.#step.replaceChildren(...STEP_OPTIONS.map((step) => new Option(format(step), String(step))));
     this.#step.value = String(settings.step);

@@ -113,6 +113,7 @@ class MarksApp {
       title: this.#phrase.title,
       quip: this.#phrase.quip,
       appearance,
+      skin: settings.dogSkin,
       meta: describeGrade(grade, settings, format),
       animate: settings.funMode,
     });

@@ -288,10 +288,9 @@ button {
 .dog[data-anim="shiver"] { animation: shiver 0.22s linear infinite; }
 .dog[data-anim="tilt"] { animation: tilt 4s ease-in-out infinite; }
 
-/* Ears: angle comes from the SVG (--ear), CSS only animates around it. */
+/* Ears: angle and pivot come from the SVG skin (--ear, inline transform-origin). */
 .dog .ear {
   transform: rotate(var(--ear));
-  transform-origin: 66px 76px;
 }
 
 .dog[data-anim="bounce"] .ear { animation: flap 0.4s ease-in-out infinite alternate; }
